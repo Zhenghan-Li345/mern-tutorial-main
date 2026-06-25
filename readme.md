@@ -1,30 +1,24 @@
-# Goalsetter MERN app
+# Vapor Game Library
 
-This is the goalsetter app from the [Learn the MERN Stack](https://www.youtube.com/watch?v=-0exw-9YJBo) series on YouTube.
+This is a personalized full-stack gaming asset management system built with the MERN stack (MongoDB, Express, React, and Node.js) as part of the Software Development Skills course.
 
 ## Usage
 
-Rename the .envexample to .env and add your MONGO_URI
+Rename the .envexample to .env in the backend folder and add your MONGO_URI and JWT_SECRET.
 
-### Install dependencies
+## Install dependencies
 
-```
 # Backend deps
 npm install
 
 # Frontend deps
 cd frontend
 npm install
-```
 
-### Run Server
+## Run Server
 
-```
 npm run server
-```
 
 ## Demo
 
-I am not sure how long this will be up
-
-https://mernappbrad.herokuapp.com/
+The code demonstration video showing full CRUD and authentication features can be accessed via the link provided in the video_link.txt file in the root repository.

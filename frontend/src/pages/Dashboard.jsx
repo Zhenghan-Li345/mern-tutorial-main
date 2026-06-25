@@ -1,58 +1,54 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-import GoalForm from '../components/GoalForm'
-import GoalItem from '../components/GoalItem'
-import Spinner from '../components/Spinner'
-import { getGoals, reset } from '../features/goals/goalSlice'
+import GameForm from '../components/gameForm'
+import GameItem from '../components/gameItem'
+import { getGames } from '../features/games/gameSlice' // 💡 移除了未使用的 reset 导入
 
 function Dashboard() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
 
   const { user } = useSelector((state) => state.auth)
-  const { goals, isLoading, isError, message } = useSelector(
-    (state) => state.goals
+  const { games, isError, message } = useSelector(
+    (state) => state.game
   )
 
   useEffect(() => {
+    
+    if (!user) {
+      navigate('/login')
+      return
+    }
+
     if (isError) {
       console.log(message)
     }
 
-    if (!user) {
-      navigate('/login')
-    }
+    
+    dispatch(getGames())
 
-    dispatch(getGoals())
-
-    return () => {
-      dispatch(reset())
-    }
-  }, [user, navigate, isError, message, dispatch])
-
-  if (isLoading) {
-    return <Spinner />
-  }
+    
+  }, [user, navigate, isError, message, dispatch]) 
 
   return (
     <>
       <section className='heading'>
         <h1>Welcome {user && user.name}</h1>
-        <p>Goals Dashboard</p>
+        <p>Welcome back! Which game would you like to review today?</p>
       </section>
 
-      <GoalForm />
+      <GameForm />
 
       <section className='content'>
-        {goals.length > 0 ? (
-          <div className='goals'>
-            {goals.map((goal) => (
-              <GoalItem key={goal._id} goal={goal} />
+        {games && games.length > 0 ? (
+          <div className='games'>
+            {games.map((game) => (
+              <GameItem key={game._id} game={game} />
             ))}
           </div>
         ) : (
-          <h3>You have not set any goals</h3>
+          <h3>Your game library is empty! Add your first game above!</h3>
         )}
       </section>
     </>
